@@ -139,27 +139,32 @@ def time_record(start):
 
 def gpu_monitor(gpu, sec, used=100):
     import time
-    import pynvml
     import logging
+    from pynvml import nvmlInit, nvmlDeviceGetHandleByIndex, nvmlDeviceGetMemoryInfo, NVMLError
 
     wait_min = sec // 60
     divisor = 1024 * 1024
-    pynvml.nvmlInit()
-    handle = pynvml.nvmlDeviceGetHandleByIndex(gpu)
-    meminfo = pynvml.nvmlDeviceGetMemoryInfo(handle)
-    if meminfo.used / divisor < used:
-        logging.info('GPU-{} is free, start runing!'.format(gpu))
+    try:
+        nvmlInit()
+        handle = nvmlDeviceGetHandleByIndex(gpu)
+        meminfo = nvmlDeviceGetMemoryInfo(handle)
+        if meminfo.used / divisor < used:
+            logging.info('GPU-{} is free, start runing!'.format(gpu))
+            return False
+        else:
+            logging.info('GPU-{}, Memory: total={}MB used={}MB free={}MB, waiting {}min...'.format(
+                gpu,
+                meminfo.total / divisor,
+                meminfo.used / divisor,
+                meminfo.free / divisor,
+                wait_min)
+            )
+            time.sleep(sec)
+            return True
+    except Exception as e:
+        # GPU monitoring not supported on this device (e.g., ARM64), skip monitoring
+        logging.info(f'GPU monitoring not supported on this device, proceeding. Error: {e}')
         return False
-    else:
-        logging.info('GPU-{}, Memory: total={}MB used={}MB free={}MB, waiting {}min...'.format(
-            gpu,
-            meminfo.total / divisor,
-            meminfo.used / divisor,
-            meminfo.free / divisor,
-            wait_min)
-        )
-        time.sleep(sec)
-        return True
 
 
 def run_func(args, main):

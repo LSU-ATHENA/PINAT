@@ -3,6 +3,10 @@ import logging
 import numpy as np
 import os
 import sys
+import warnings
+
+# Suppress PyTorch CUDA capability warning (harmless on this system)
+warnings.filterwarnings('ignore', category=UserWarning)
 
 import torch
 import torch.nn as nn
@@ -45,6 +49,7 @@ if torch.cuda.is_available():
 else:
     device = torch.device('cpu')
 
+logging.info(f'Using device: {device}')
 
 def check_arguments():
     # set seed

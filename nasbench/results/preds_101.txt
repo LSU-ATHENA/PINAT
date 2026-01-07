@@ -1,0 +1,3 @@
+EXP:pinat_101_100_all	lr: 0.0001	train: 100	test: all	kendall_tau: 0.679027
+EXP:101_cifar10_PINAT_mse_t100_vall_e300_bs10	lr: 0.0001	train: 100	test: all	kendall_tau: 0.678722
+EXP:pinat_101_100_all	lr: 0.0001	train: 100	test: all	kendall_tau: 0.678938

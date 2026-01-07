@@ -205,6 +205,7 @@ def time_record(start):
 
 
 def gpu_monitor(gpu, sec, used=100):
+    print("Checking GPU...")
     import time
     import pynvml
     import logging
